@@ -202,6 +202,7 @@ if page == "🏠  Professional Summary":
         st.metric("Pesticide Reduction (IPM)",       m["pesticide"],      m["pesticide_delta"])
         st.metric("Publications & Reports",          m["publications"],   m["publications_delta"])
         st.metric("Conference Presentations",        m["presentations"],  m["presentations_delta"])
+        st.metric("USDA-NIFA OREI Award",            m["orei_total"],     m["orei_delta"])
         st.metric("International Grant Funding",      m["grants_total"],   m["grants_delta"])
         st.metric("Junior Scientists Mentored",      m["mentees"],        m["mentees_delta"])
 
@@ -240,22 +241,23 @@ if page == "🏠  Professional Summary":
 
     # Skills — from CV
     st.markdown("### Technical Skills & Certifications")
-    skill_cols = st.columns(len(SKILLS))
-    for col, (category, items) in zip(skill_cols, SKILLS.items()):
-        with col:
-            st.markdown(f"**{category}**")
-            for item in items:
-                skill_badge(item)
+    _skills = list(SKILLS.items())
+    for _start in range(0, len(_skills), 4):
+        for col, (category, items) in zip(st.columns(4), _skills[_start:_start + 4]):
+            with col:
+                st.markdown(f"**{category}**")
+                for item in items:
+                    skill_badge(item)
 
     st.markdown("")
     st.markdown("**Certifications:**")
-    cert_cols = st.columns(3)
     certs = [
         ("🌱", "APS Seed Health Assays", "American Phytopathological Society, 2026"),
-        ("🤖", "Deep Learning Fundamentals", "NVIDIA Deep Learning Institute, 2025"),
+        ("🤖", "Deep Learning Fundamentals", "NVIDIA Deep Learning Institute, 2024"),
         ("🥬", "Produce Supply Chain Management", "International Fresh Produce Association, 2025"),
+        ("🛡️", "Research Security Training", "CITI Program, 2026"),
     ]
-    for col, (icon, name, org) in zip(cert_cols, certs):
+    for col, (icon, name, org) in zip(st.columns(len(certs)), certs):
         col.markdown(f"{icon} **{name}**  \n*{org}*")
 
     st.markdown("---")
@@ -571,40 +573,39 @@ elif page == "📄  Publications & Grants":
     st.markdown("---")
     st.markdown("### 💰 Grants, Awards & Fellowships")
 
-    g1, g2 = st.columns(2)
     competitive = grants[grants["type"].isin(["international_grant"])]
     submitted   = grants[grants["type"] == "submitted"]
     funded      = grants[grants["type"] == "funded_proposal"]
     awards      = grants[~grants["type"].isin(["international_grant", "submitted", "funded_proposal"])]
 
+    # Awards to the university on proposals I helped write. Shown at the full award
+    # amount, so they stay out of the personal grant total below.
+    if not funded.empty:
+        st.markdown("#### Funded Proposals")
+        st.caption("Proposals I helped write that were funded — full award to the University of Florida; "
+                   "not included in the grant total below.")
+        for _, row in funded.iterrows():
+            card(f"{row['title']}  ·  ${int(row['amount']):,}",
+                 f"<strong>Agency:</strong> {row['agency']}<br>"
+                 f"<strong>Role:</strong> {row['role']}<br><em>{row['description']}</em>")
+
+    g1, g2 = st.columns(2)
     with g1:
         st.markdown("#### Competitive Grants")
         for _, row in competitive.iterrows():
-            amt = f"${int(row['amount_usd']):,}"
+            amt = f"${int(row['amount']):,}"
             card(f"{row['title']}  ·  {amt}",
                  f"<strong>Agency:</strong> {row['agency']}  ·  <strong>Year:</strong> {int(row['year'])}<br>"
                  f"<strong>Role:</strong> {row['role']}<br><em>{row['description']}</em>")
-        total = competitive["amount_usd"].sum()
+        total = competitive["amount"].sum()
         st.metric("Total Competitive Grant Funding", f"~${total:,.0f}")
 
     with g2:
         st.markdown("#### Scholarships, Fellowships & Awards")
         for _, row in awards.iterrows():
-            amt = f" · ${int(row['amount_usd']):,}" if row["amount_usd"] > 0 else ""
+            amt = f" · {row['currency']}{int(row['amount']):,}" if row["amount"] > 0 else ""
             card(f"{row['title']}{amt}",
                  f"{row['agency']} · {row['year']}<br><em>{row['description']}</em>")
-
-    # Awards to the university on proposals I helped write. Shown at the full award
-    # amount, so they stay out of the personal grant total above.
-    if not funded.empty:
-        st.markdown("---")
-        st.markdown("#### Funded Proposals")
-        st.caption("Proposals I helped write that were funded — full award to the University of Florida; "
-                   "not included in the grant total above.")
-        for _, row in funded.iterrows():
-            card(f"{row['title']}  ·  ${int(row['amount_usd']):,}",
-                 f"<strong>Agency:</strong> {row['agency']}<br>"
-                 f"<strong>Role:</strong> {row['role']}<br><em>{row['description']}</em>")
 
     if not submitted.empty:
         st.markdown("---")
@@ -627,7 +628,7 @@ elif page == "🎓  Teaching & Leadership":
         ("Junior Scientists Mentored", "7",  "Across UF, MOA, NTU"),
         ("Teaching Roles",             "3",  "TA & Lecturer positions"),
         ("Outreach Events",            "10+","Workshops, lectures, tours"),
-        ("Leadership Positions",       "4",  "VP, Co-Chair, Representative"),
+        ("Leadership Positions",       "4",  "President, VP, Co-Chair, Representative"),
     ])
     st.markdown("---")
 
@@ -679,6 +680,10 @@ elif page == "🎓  Teaching & Leadership":
     st.markdown("### 🏛️ Leadership Experience")
     l1, l2 = st.columns(2)
     with l1:
+        card("President — Florida Gainesville Taiwanese Association (2026–Present)",
+             "Lead a five-member volunteer board and six committees. Co-hosted the 2026 Mid-Autumn community "
+             "event with the UF Taiwanese Student Association and launched the association's website for "
+             "event registration and community services.")
         card("Organizer & Panelist — Ask the Postdocs, UF Plant Pathology (Oct 2026)",
              "Organized a qualifying-exam prep and Ph.D. Q&A session for plant pathology graduate "
              "students, with a panel of seven postdocs (in person and on Zoom).")

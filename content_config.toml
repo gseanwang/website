@@ -36,6 +36,8 @@ presentations         = "16"
 presentations_delta   = "Oral & poster"
 grants_total          = "~$48,000"
 grants_delta          = "Competitive grants"
+orei_total            = "$626,523"
+orei_delta            = "Key Personnel"
 mentees               = "7"
 mentees_delta         = "Across 3 institutions"
 
@@ -61,14 +63,28 @@ advisor     = ""
 thesis      = ""
 
 [skills]
-"Data Analysis & Modeling"     = ["Python (4PL EC50, ML/AI)", "R (lme4, ggplot2, epidemiology)", "SAS (PROC MIXED)", "SPSS", "EC50 Dose-Response Modeling"]
-"Field & Lab Methods"          = ["CRD / RCBD Field Trial Design", "ISTA Seed Health Protocols", "Fungicide Efficacy Bioassays", "Multi-locus Phylogenetics", "Koch's Postulates & Pathogenicity"]
-"Software & Data Engineering"   = ["Python Data Pipelines", "PostgreSQL Database Design", "Streamlit Web App Development", "Web Development (Next.js, AI-Assisted)", "GitHub Actions (Scheduled Jobs)", "Remote Sensing (Satellite & UAV Imagery)", "HPC Bioinformatics (HiPerGator, SLURM)"]
-"AI & Agentic Workflows"       = ["Agentic AI Development (Claude Code, Codex)", "Custom Agent Skills", "Cross-Model Review of Drafts & Analyses"]
-"Data Visualization & Design"  = ["Adobe Illustrator", "Adobe Photoshop", "Figma", "SigmaPlot"]
-"Scientific Communication"     = ["Peer-Reviewed Manuscripts", "UF/IFAS Extension Publications", "K-12 & Grower Outreach", "Grant Writing & Federal Reporting"]
+"Data Analysis & Modeling"             = ["Python (4PL EC50, ML/AI)", "R (lme4, ggplot2, epidemiology)", "SAS (PROC MIXED)", "SPSS", "EC50 Dose-Response Modeling"]
+"Field & Lab Methods"                  = ["CRD / RCBD Field Trial Design", "ISTA Seed Health Protocols", "Fungicide Efficacy Bioassays", "PCR / RT-PCR / Sanger Sequencing", "Multi-locus Phylogenetics", "Koch's Postulates & Pathogenicity"]
+"Software Development"                 = ["Full-Stack Web Apps (Design to Deployment)", "AI-Assisted Development", "Weather-Based Decision-Support Software", "Next.js / React / JavaScript", "Python / Streamlit", "PostgreSQL", "Google Apps Script", "GitHub Actions"]
+"AI & Agentic Workflows"               = ["Agentic AI Development (Claude Code, Codex)", "Custom Agent Skills", "Cross-Model Review of Drafts & Analyses"]
+"Data Integration & Bioinformatics"    = ["Weather-Station & Satellite (NDVI) Data Integration", "Python Data Pipelines", "Remote Sensing (Satellite & UAV Imagery)", "RNA-seq Data Mining (NCBI SRA)", "HPC (HiPerGator, Slurm)"]
+"Grant Writing & Project Coordination" = ["USDA-NIFA Proposal Writing (OREI, Funded 2026)", "Project Narratives & Preliminary Data", "Field Project Coordination", "Final Reports to Funders"]
+"Scientific Communication"             = ["Peer-Reviewed Manuscripts", "UF/IFAS Extension Publications", "K-12 & Grower Outreach", "Grant Writing & Federal Reporting"]
+"Data Visualization & Design"          = ["Adobe Illustrator", "Adobe Photoshop", "Figma", "SigmaPlot"]
 
 # Leadership roles
+[[affiliations]]
+org   = "Florida Gainesville Taiwanese Association"
+role  = "President"
+years = "2026 – Present"
+url   = "https://gainesvilletaiwanese.org"
+
+[[affiliations]]
+org   = "UF Department of Plant Pathology"
+role  = "Organizer & Panelist, Ask the Postdocs"
+years = "2026"
+url   = ""
+
 [[affiliations]]
 org   = "UF Plant Science Council"
 role  = "Co-Chair, Events Committee"
