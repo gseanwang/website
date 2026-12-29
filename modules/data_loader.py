@@ -24,6 +24,17 @@ def load_presentations() -> pd.DataFrame:
 def load_research_projects() -> pd.DataFrame:
     return pd.read_csv(ROOT / "data" / "research_projects.csv")
 
+def load_tools() -> pd.DataFrame:
+    # Read every column as text: blank cells stay "" (not NaN) and years stay "2026", not 2026.0.
+    path = ROOT / "data" / "tools.csv"
+    cols = ["name", "years", "role", "description", "tech", "status", "link", "visibility"]
+    if not path.exists():
+        return pd.DataFrame(columns=cols)
+    df = pd.read_csv(path, dtype=str, keep_default_na=False)
+    # Only rows explicitly marked public or describe_only render. A private, blank or
+    # misspelled visibility value never reaches the page.
+    return df[df["visibility"].str.strip().str.lower().isin(["public", "describe_only"])]
+
 def load_photos() -> pd.DataFrame:
     path = ROOT / "data" / "photos.csv"
     if not path.exists():

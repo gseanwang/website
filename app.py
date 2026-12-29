@@ -1,7 +1,7 @@
 # =============================================================================
 # app.py  —  Chun-Hsiang (Sean) Wang | Ph.D. Portfolio
 # =============================================================================
-import sys, base64, pathlib
+import sys, base64, html, pathlib
 import streamlit as st
 
 ROOT = pathlib.Path(__file__).parent
@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 
 from modules.data_loader import (
     load_config, load_publications, load_grants,
-    load_presentations, load_research_projects, cv_bytes,
+    load_presentations, load_research_projects, load_tools, cv_bytes,
 )
 from modules.ui_components import card, pub_item, skill_badge, section_divider, metric_row
 
@@ -25,6 +25,7 @@ pubs          = load_publications()
 grants        = load_grants()
 presentations = load_presentations()
 projects      = load_research_projects()
+tools         = load_tools()
 
 # ── Page config ───────────────────────────────────────────────────────────────
 st.set_page_config(
@@ -209,9 +210,14 @@ if page == "🏠  Professional Summary":
         st.markdown(
             "**Solving Problems in the Field** — a short overview of my doctoral research: "
             "why *Alternaria* leaf blight threatens Florida's fast-growing carrot industry "
-            "(4,000 → 6,000 acres since 2019, still with no Florida-specific IPM guide), and how "
+            "(4,000 → 6,000 acres since 2019), and how "
             "I'm building local cultural- and biological-control strategies to move growers beyond "
             "chemical-heavy management toward more sustainable, lower-cost disease control."
+        )
+        st.markdown(
+            "**Read more:** [UF/IFAS EDIS guide PP392](https://doi.org/10.32473/EDIS-PP392-2026) · "
+            "[NFREC blog article](https://blogs.ifas.ufl.edu/nfrec/2026/12/17/alternaria-leaf-blight-of-carrot-"
+            "recognizing-the-disease-and-managing-it-in-north-florida/)"
         )
 
     st.markdown("---")
@@ -357,8 +363,8 @@ Led applied plant pathology research on carrot diseases — especially *Alternar
 - Generated the preliminary data and wrote the project narrative for the USDA-NIFA OREI proposal built on this study — funded in 2026
 
 **Seed Pathology & Diagnostics**
-- Surveyed 84 isolates over a four-year sampling of commercial carrot seed lots and established *A. alternata* as the dominant Florida ALB pathogen via multi-locus phylogenetics (ITS, GAPDH, *Alt a 1*)
-- Evaluated seed treatments for germination, emergence, vigor, seed-borne disease suppression, and crop safety under ISTA-aligned protocols — including a novel nanoparticle alongside conventional fungicides and biocontrols
+- Surveyed commercial carrot seed lots over four years and identified seed-borne fungi via multi-locus phylogenetics (ITS, GAPDH, *Alt a 1*)
+- Evaluated seed treatments for germination, emergence, vigor, seed-borne disease suppression, and crop safety under ISTA-aligned protocols, covering conventional fungicides and biocontrols
 - Profiled fungicide sensitivity (EC50/EC90) with 4PL dose-response modeling in Python
 - Diagnosed *Pythium* contamination in packing facilities (Koch's postulates) to support corrective action
 
@@ -400,6 +406,46 @@ Led applied plant pathology research on carrot diseases — especially *Alternar
 
     st.markdown("---")
 
+    # ── Software, Data & AI Tools ─────────────────────────────────────────────
+    # Rows come from data/tools.csv. Built as pure HTML: card() wraps its body in
+    # a <div>, where markdown is never parsed.
+    if not tools.empty:
+        st.markdown("### Software, Data & AI Tools")
+        st.caption("Software, data pipelines, and AI workflows I built or run in 2026. "
+                   "Work that is internal or not yet public is described in general terms, without links.")
+        _tag_style = ("display:inline-block;background:#e8f5e9;color:#1b5e20;border-radius:12px;"
+                      "padding:1px 9px;font-size:0.78rem;margin:2px 3px 2px 0")
+        tool_cols = st.columns(2)
+        for i, (_, t) in enumerate(tools.iterrows()):
+            name, role, years = (html.escape(str(t[k]).strip()) for k in ("name", "role", "years"))
+            desc   = html.escape(str(t["description"]).strip())
+            status = html.escape(str(t["status"]).strip())
+            link   = str(t["link"]).strip()
+            if str(t["visibility"]).strip().lower() != "public":
+                link = ""   # describe_only rows never show a link, even if one is typed in
+
+            if status.lower().startswith("live"):
+                bg, fg = "#e8f5e9", "#1b5e20"
+            elif status.lower().startswith("prototype"):
+                bg, fg = "#fff8e1", "#8d6e00"
+            else:
+                bg, fg = "#eceff1", "#37474f"
+            pill = (f'<span style="background:{bg};color:{fg};border-radius:10px;padding:1px 9px;'
+                    f'font-size:0.78rem;font-weight:600">{status}</span> ') if status else ""
+            tags = "".join(f'<span style="{_tag_style}">{html.escape(x.strip())}</span>'
+                           for x in str(t["tech"]).split(";") if x.strip())
+            link_html = ""
+            if link:
+                label = "View source on GitHub →" if "github.com" in link else "Visit site →"
+                link_html = (f'<br><a href="{html.escape(link, quote=True)}" target="_blank" rel="noopener" '
+                             f'style="font-weight:600;text-decoration:none">{label}</a>')
+            body = (f'{pill}<span style="color:#666;font-size:0.88rem">{role} · {years}</span><br>'
+                    f'{desc}<div style="margin-top:6px">{tags}</div>{link_html}')
+            with tool_cols[i % 2]:
+                card(name, body)
+
+        st.markdown("---")
+
     # ── Field Photos ──────────────────────────────────────────────────────────
     st.markdown("### Field Work Gallery")
     _field_imgs = _find_all_images("field")
@@ -417,14 +463,16 @@ elif page == "📄  Publications & Grants":
     st.markdown("---")
 
     n_peer  = len(pubs[pubs["type"] == "peer_reviewed"])
-    n_inprep = len(pubs[pubs["status"].isin(["under_review", "in_preparation"])])
+    n_inprep = len(pubs[pubs["status"].isin(["under_review", "in_revision", "in_preparation"])])
     n_ext   = len(pubs[pubs["type"] == "extension"])
-    metric_row([
-        ("Peer-Reviewed Publications",         str(n_peer),   "Published"),
-        ("Manuscripts Under Review / In Prep", str(n_inprep), "2025–2026"),
-        ("Extension Reports",                  str(n_ext),    "UF/IFAS EDIS & MOA bulletins"),
-        ("Conference Presentations",           str(len(presentations)), "Oral & poster"),
-    ])
+    _pub_metrics = [("Peer-Reviewed Publications", str(n_peer), "Published")]
+    if n_inprep:
+        _pub_metrics.append(("Manuscripts Under Review / In Prep", str(n_inprep), "2025–2026"))
+    _pub_metrics += [
+        ("Extension Reports",        str(n_ext),               "UF/IFAS EDIS & MOA bulletins"),
+        ("Conference Presentations", str(len(presentations)), "Oral & poster"),
+    ]
+    metric_row(_pub_metrics)
     st.markdown("---")
 
     st.markdown(
@@ -485,11 +533,14 @@ elif page == "📄  Publications & Grants":
     for _, row in pubs[pubs["type"] == "peer_reviewed"].iterrows():
         _pub_row(row)
 
-    st.markdown("---")
-    st.markdown("### 📝 Manuscripts Under Review & In Preparation")
-    for _, row in pubs[pubs["status"].isin(["under_review","in_preparation"])].iterrows():
-        label = "Under Review" if row["status"] == "under_review" else "In Progress"
-        _pub_row(row, status_label=label)
+    _status_labels = {"under_review": "Under Review", "in_revision": "In Revision",
+                      "in_preparation": "In Progress"}
+    _inprep = pubs[pubs["status"].isin(list(_status_labels))]
+    if not _inprep.empty:
+        st.markdown("---")
+        st.markdown("### 📝 Manuscripts Under Review & In Preparation")
+        for _, row in _inprep.iterrows():
+            _pub_row(row, status_label=_status_labels[row["status"]])
 
     st.markdown("---")
     st.markdown("### 📋 Extension & Technical Reports")
@@ -728,6 +779,21 @@ elif page == "📰  In the News":
     st.markdown("---")
 
     news_items = [
+        {
+            "emoji": "🇺🇸",
+            "outlet": "UF/IFAS North Florida Research and Education Center Blog",
+            "date": "December 17, 2026",
+            "title": "Alternaria Leaf Blight of Carrot: Recognizing the Disease and Managing It in North Florida",
+            "title_en": "",
+            "description": (
+                "Extension article for Florida carrot growers by Sanju Kunwar, Chun-Hsiang (Sean) Wang, "
+                "Bob Hochmuth, and Nicholas S. Dufault. It explains how to recognize Alternaria leaf blight "
+                "and manage it in North Florida, with field photos by Sean, and points growers to the "
+                "UF/IFAS EDIS guide PP392, on which Sean is first author."
+            ),
+            "url": "https://blogs.ifas.ufl.edu/nfrec/2026/12/17/alternaria-leaf-blight-of-carrot-recognizing-the-disease-and-managing-it-in-north-florida/",
+            "tags": ["Alternaria Leaf Blight", "Carrot", "Extension", "UF/IFAS NFREC"],
+        },
         {
             "emoji": "🇺🇸",
             "outlet": "UF/IFAS Horticultural Sciences Blog",

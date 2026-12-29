@@ -30,9 +30,9 @@ carrot_pct            = "~86%"
 carrot_pct_delta      = "of U.S. carrot production"
 pesticide             = "80–90%"
 pesticide_delta       = "Pesticide reduction (IPM)"
-publications          = "8"
+publications          = "10"
 publications_delta    = "Peer-reviewed & extension"
-presentations         = "15"
+presentations         = "16"
 presentations_delta   = "Oral & poster"
 grants_total          = "~$48,000"
 grants_delta          = "Competitive grants"
@@ -44,7 +44,7 @@ degree      = "Ph.D. — Plant Pathology"
 institution = "University of Florida, Gainesville, FL"
 year        = "2022 – 2026"
 advisor     = "Dr. Mathews Paret (Advisor); Dr. Jeffrey Rollins (Co-Advisor)"
-thesis      = "Integrated Disease Management in Florida Carrot Production: Evaluating Pathogen Diversity, Control Practices, and Sustainable Farming Systems"
+thesis      = "Integrated Disease Management in Florida Carrot Production: Evaluating Pathogen Diversity, Control Practice, and Sustainable Farming Systems"
 
 [[education]]
 degree      = "M.Sc. — Plant Pathology and Microbiology"
@@ -63,7 +63,8 @@ thesis      = ""
 [skills]
 "Data Analysis & Modeling"     = ["Python (4PL EC50, ML/AI)", "R (lme4, ggplot2, epidemiology)", "SAS (PROC MIXED)", "SPSS", "EC50 Dose-Response Modeling"]
 "Field & Lab Methods"          = ["CRD / RCBD Field Trial Design", "ISTA Seed Health Protocols", "Fungicide Efficacy Bioassays", "Multi-locus Phylogenetics", "Koch's Postulates & Pathogenicity"]
-"Tech"                         = ["AI/ML for Fungal Spore Imaging", "Agentic Workflows (Claude Code, Codex)", "Streamlit Web App Development"]
+"Software & Data Engineering"   = ["Python Data Pipelines", "PostgreSQL Database Design", "Streamlit Web App Development", "Web Development (Next.js, AI-Assisted)", "GitHub Actions (Scheduled Jobs)", "Remote Sensing (Satellite & UAV Imagery)", "HPC Bioinformatics (HiPerGator, SLURM)"]
+"AI & Agentic Workflows"       = ["Agentic AI Development (Claude Code, Codex)", "Custom Agent Skills", "Cross-Model Review of Drafts & Analyses"]
 "Data Visualization & Design"  = ["Adobe Illustrator", "Adobe Photoshop", "Figma", "SigmaPlot"]
 "Scientific Communication"     = ["Peer-Reviewed Manuscripts", "UF/IFAS Extension Publications", "K-12 & Grower Outreach", "Grant Writing & Federal Reporting"]
 
@@ -87,6 +88,7 @@ interests = [
   "Regenerative agriculture and organic transition systems",
   "UAV-based remote sensing for disease quantification",
   "AI/ML applications in plant disease diagnostics",
+  "Agricultural data pipelines, decision-support software, and AI-assisted research workflows",
   "IPM protocol development for commercial growers",
 ]
 open_to = [
