@@ -1,11 +1,16 @@
 # =============================================================================
 # app.py  —  Chun-Hsiang (Sean) Wang | Ph.D. Portfolio
 # =============================================================================
-import sys, base64, html, pathlib
+import sys, base64, html, importlib, pathlib
 import streamlit as st
 
 ROOT = pathlib.Path(__file__).parent
 sys.path.insert(0, str(ROOT))
+
+# Streamlit Cloud re-runs this script after a push but keeps old modules in memory,
+# so reload the loader to pick up new functions without a manual reboot.
+import modules.data_loader as _data_loader
+importlib.reload(_data_loader)
 
 from modules.data_loader import (
     load_config, load_publications, load_grants,
